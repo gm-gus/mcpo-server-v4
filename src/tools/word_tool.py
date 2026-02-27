@@ -15,12 +15,11 @@ def create_word(title: str, content: str):
     document = Document()
     document.add_heading(title, 0)
     document.add_paragraph(content)
-
     filepath = docs_dir / f"demo_{uuid_str}.docx"
     document.save(filepath)
-
+    # url = f"http://localhost:8000/files/{filepath.name}"
     # 3. Retornamos la ruta absoluta como string para que el cliente MCP la localice sin errores
-    return str(filepath.absolute())
+    return str(filepath)
 
 
 if __name__ == "__main__":
